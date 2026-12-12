@@ -16,11 +16,12 @@
   .lead{color:var(--muted);margin:0 0 40px;max-width:70ch}
   h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}  ul{list-style:none;padding:0;margin:0 0 44px}
   li{margin:0 0 14px}
-  a.card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--bg);transition:border-color .15s,box-shadow .15s}
-  a.card:hover{border-color:var(--accent);box-shadow:0 3px 8px rgba(31,35,40,.08)}
-  .card a{text-decoration:none;color:inherit}
+  .card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:var(--accent);box-shadow:0 3px 8px rgba(31,35,40,.08)}
+  .card a{text-decoration:none;color:inherit;cursor:pointer;transition:color .15s}
   .card a:hover{color:var(--accent)}
-  .t{font-size:20px;font-weight:600;display:block;margin-bottom:6px;color:var(--fg)}
+  .t{font-size:20px;font-weight:600;display:inline-block;margin-bottom:6px;color:inherit;border-bottom:2px solid var(--line);padding-bottom:2px;transition:border-color .15s}
+  .card:hover .t{border-bottom-color:var(--accent)}
   .d{color:var(--muted);font-size:15px}
   .tags{margin-top:10px;color:var(--tag);font-size:13px}
 </style>
