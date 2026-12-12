@@ -18,12 +18,20 @@
   li{margin:0 0 14px}
   .card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
   .card:hover{border-color:var(--accent);box-shadow:0 3px 8px rgba(31,35,40,.08)}
-  .card a{text-decoration:none;color:inherit;cursor:pointer;transition:color .15s}
+  .card a{text-decoration:none;color:inherit;cursor:pointer;display:block;transition:color .15s}
   .card a:hover{color:var(--accent)}
   .t{font-size:20px;font-weight:600;display:inline-block;margin-bottom:6px;color:inherit;border-bottom:2px solid var(--line);padding-bottom:2px;transition:border-color .15s}
   .card:hover .t{border-bottom-color:var(--accent)}
-  .d{color:var(--muted);font-size:15px}
-  .tags{margin-top:10px;color:var(--tag);font-size:13px}
+  .d{color:var(--muted);font-size:15px;display:block}
+  .tags{margin-top:10px;color:var(--tag);font-size:13px;display:block}
+  .walk{margin-top:16px}
+  .walk>summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none;display:block;width:fit-content;border-bottom:2px solid var(--line);padding-bottom:2px;transition:color .15s,border-color .15s}
+  .walk>summary::-webkit-details-marker{display:none}
+  .walk>summary::before{content:"▶";font-size:11px;line-height:1;color:var(--tag);margin-right:8px}
+  .walk[open]>summary::before{content:"▼"}
+  .walk>summary:hover{border-bottom-color:var(--accent)}
+  .walk video{display:block;width:100%;max-width:340px;margin:14px auto 4px;border-radius:8px;background:#000}
+  .walk>.d{display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -43,9 +51,11 @@
         totals follow distance — a cross-country sofa quotes over $4,800. Front-end only; addresses and rates are
         mocked.</span>
       <span class="tags">React 19 · Vite 6 · Tailwind · Haversine distance · HashRouter</span>
-      <video src="rehome/assets/rehome-walkthrough-full-2x.mp4" controls muted playsinline preload="metadata"
-             style="display:block;width:100%;max-width:340px;margin:18px auto 12px;border-radius:8px;background:#000"></video>
-      <span class="d">Walkthrough, 1:46 at 2× speed — buyer and seller end to end, captions burned in.</span>
+      <details class="walk">
+        <summary>Walkthrough — 1:46 at 2× speed, captions burned in</summary>
+        <span class="d">Buyer and seller end to end: ZIP-priced totals on every card, one locked total on the detail page, listing flow, size tiers, publish, pause/edit, inquiries, rate changes.</span>
+        <video src="rehome/assets/rehome-walkthrough-full-2x.mp4" controls muted playsinline preload="none"></video>
+      </details>
     </div></li>
   </ul>
 </main>
