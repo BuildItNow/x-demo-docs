@@ -31,6 +31,7 @@ reader-facing prose there, and do not fork an explanation into both.
 | `demos/index.html` | Human-facing demo index (the landing page); links each demo page |
 | `demos/<name>.html` | Standalone interactive pages; must work from `file://` **and** from GitHub Pages |
 | `demos/rehome/` | **Exception**: a built Vite bundle (React app), not a hand-written page — see §2a |
+| `demos/rehome/assets/` | The bundle's hashed JS/CSS, **plus the walkthrough videos** (`rehome-walkthrough-full.mp4`, `…-2x.mp4`) — the only files here that are authored rather than built; linked from `demos/index.html` |
 | `assets/<demo>/` | One directory per demo: `<NN>-<slug>.jpg` frames in call order, plus the assembled GIF |
 | `scripts/make-gif.mjs` | Composes a captioned GIF from a `steps.json`. The only script kept |
 
@@ -104,6 +105,14 @@ assets/<demo>/
   `npm run gif:example` (`--steps` is required; `--out` defaults to the steps file's directory).
 - Scratch output goes to `mkdtempSync(tmpdir())`, never into the repo.
 
+### Video walkthroughs live beside their demo
+
+The Rehome walkthrough MP4s sit in `demos/rehome/assets/` — next to the demo they show, not under the
+repo-root `assets/` (which holds frames/GIFs only). They are **authored artifacts**: cut and captioned
+outside this repo (see the source project's own notes), then copied in as-is. The 2× file is produced
+from the full one with `setpts=0.5*PTS,fps=30` — regenerate it from the full cut rather than editing
+either by hand, and keep both in sync when the full version changes.
+
 ### Relative paths depend on document depth
 
 Docs live one level below the repo root, so a page in `docs/<topic>/` references `../../assets/...`,
@@ -131,8 +140,10 @@ moves.
 There is **no CI and no test suite** here; local checks are the only line of defense.
 
 ```bash
-# every asset path referenced from the doc pages and the demo index must exist on disk
-grep -ohE 'assets/[A-Za-z0-9_./-]+' docs/*/*.md demos/*.html 2>/dev/null | sort -u | while read -r f; do [ -e "$f" ] || echo "MISSING $f"; done
+# every link in README and the doc pages must exist (repo-root base); every href in the demo index
+# must exist relative to demos/. Anything neither local nor external is broken.
+grep -ohE '\]\([^)]+\)' README.md docs/*/*.md 2>/dev/null | sed -E 's/^\]\(//; s/\)$//' | sort -u | while read -r f; do case "$f" in http*) ;; *) [ -e "$f" ] || echo "MISSING $f";; esac; done
+cd demos && grep -ohE 'href="[^"]+"' index.html | sed -E 's/^href="//; s/"$//' | sort -u | while read -r f; do case "$f" in http*) ;; *) [ -e "$f" ] || echo "MISSING $f";; esac; done; cd ..
 
 # code fences must balance — an unbalanced fence silently swallows the rest of a section
 grep -cE '^```' .agents/AGENTS.md docs/*/*.md 2>/dev/null   # every count must be even
