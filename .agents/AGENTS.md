@@ -94,8 +94,9 @@ moves.
 
 - Markdown style follows the sibling docs sites: `---` between sections, tables over prose for
   comparisons, fenced blocks tagged `bash` / `jsonc` / `js` / `text`.
-- Mixed CN/EN is expected: site labels stay Chinese, prose stays English. Keep em dash and `·`
-  usage consistent with neighbouring text.
+- Site prose is **English**: `demos/index.html` and the doc pages are written in English, including
+  UI labels. Chinese appears only where it is data — a captured page title, a display name, a quoted
+  tool return. Keep em dash and `·` usage consistent with neighbouring text.
 - No trailing whitespace, no stray blank line at EOF.
 - Commit message style: `# <module> - <summary>: <details>`.
 - **Convention changes belong here, not in a second doc.** If a convention is worth recording, add it
