@@ -3,7 +3,9 @@
 This file is for **AI agents working in this repository**. It records what the repo is, its
 conventions and the pitfalls that make its output wrong.
 
-User-facing documentation lives in `README.md` and `docs/`; this file does not repeat it.
+This file is the **single source of truth** for maintaining this repository — there is no
+`README.md`. The human-facing landing page is `demos/index.html`, served by GitHub Pages; everything
+an agent needs to know about structure, conventions and pitfalls is here.
 
 > **Status: skeleton.** The directories, scripts and conventions are in place; the demo content is
 > placeholder. Do not fill a placeholder by inventing an example — run the thing first.
@@ -16,13 +18,21 @@ A hand-written documentation site: Markdown reference pages plus standalone HTML
 build pipeline and no test suite**. GitHub renders the Markdown directly and serves the HTML as-is,
 so whatever is committed is what a reader sees.
 
+There is deliberately **no `README.md`**: one maintenance document (this file) rather than two that
+can drift apart. GitHub therefore shows a file listing at the repo root instead of a rendered page —
+the human-facing entry point is the Pages site, whose index is `demos/index.html`.
+
 | Path | Nature |
 |---|---|
-| `README.md` | Landing page: hero, demo gallery, docs index, embedding contract, license |
+| `.agents/AGENTS.md` | This file — the only maintenance doc |
 | `docs/<topic>/<page>.md` | Reference pages, one subject per file |
+| `demos/index.html` | Human-facing demo index (the landing page); links each demo page |
 | `demos/<name>.html` | Standalone interactive pages; must work from `file://` **and** from GitHub Pages |
 | `assets/<demo>/` | One directory per demo: `<NN>-<slug>.jpg` frames in call order, plus the assembled GIF |
 | `scripts/make-gif.mjs` | Composes a captioned GIF from a `steps.json`. The only script kept |
+
+`docs/` and `assets/` are empty in the skeleton and hold a `.gitkeep` so the layout is visible; drop
+the `.gitkeep` once real content lands in that directory.
 
 This repository holds **no implementation source** — only documentation plus scripts that drive the
 published artifacts, so every asset can be regenerated.
@@ -45,8 +55,8 @@ here.
 
 ### Keep one subject in one file
 
-Per-tool detail belongs to that tool's page; `README.md` keeps the overview and the links. Do not
-fork a second copy of an explanation — cross-reference instead, and refer to tools by their **full
+Per-tool detail belongs to that tool's page; `demos/index.html` keeps the overview and the links. Do
+not fork a second copy of an explanation — cross-reference instead, and refer to tools by their **full
 name**.
 
 ---
@@ -75,7 +85,8 @@ assets/<demo>/
 ### Relative paths depend on document depth
 
 Docs live one level below the repo root, so a page in `docs/<topic>/` references `../../assets/...`,
-while the README uses `assets/...`. Check both render whenever a file moves.
+while `demos/index.html` links demos and assets relative to itself. Check both render whenever a file
+moves.
 
 ---
 
@@ -87,6 +98,8 @@ while the README uses `assets/...`. Check both render whenever a file moves.
   usage consistent with neighbouring text.
 - No trailing whitespace, no stray blank line at EOF.
 - Commit message style: `# <module> - <summary>: <details>`.
+- **Convention changes belong here, not in a second doc.** If a convention is worth recording, add it
+  to this file; do not start another Markdown file at the root to hold it.
 
 ---
 
@@ -95,11 +108,11 @@ while the README uses `assets/...`. Check both render whenever a file moves.
 There is **no CI and no test suite** here; local checks are the only line of defense.
 
 ```bash
-# every asset path referenced from README *and* the doc pages must exist on disk
-grep -ohE 'assets/[A-Za-z0-9_./-]+' README.md docs/*/*.md 2>/dev/null | sort -u | while read -r f; do [ -e "$f" ] || echo "MISSING $f"; done
+# every asset path referenced from the doc pages and the demo index must exist on disk
+grep -ohE 'assets/[A-Za-z0-9_./-]+' docs/*/*.md demos/*.html 2>/dev/null | sort -u | while read -r f; do [ -e "$f" ] || echo "MISSING $f"; done
 
 # code fences must balance — an unbalanced fence silently swallows the rest of a section
-grep -cE '^```' README.md docs/*/*.md 2>/dev/null   # every count must be even
+grep -cE '^```' .agents/AGENTS.md docs/*/*.md 2>/dev/null   # every count must be even
 
 # HTML pages must not depend on a dev server or an absolute path
 grep -n '127\.0\.0\.1\|localhost\|/Users/' demos/*.html   # must report nothing
@@ -110,8 +123,9 @@ git add -A && git diff --cached --check; echo "ws=$?"   # must be ws=0
 ```
 
 Use plain `grep` plus `[ -e ]` for asset-path checks — a complex `sed` pipeline produces
-false-positive broken reports. If no check covers a change, **say so** rather than implying it was
-verified.
+false-positive broken reports, and a glob written in prose (`assets/...`) is matched as if it were a
+real path — filter those out rather than trusting the raw output. If no check covers a change,
+**say so** rather than implying it was verified.
 
 ---
 
@@ -119,13 +133,17 @@ verified.
 
 1. **Do not link the deleted-or-not-yet-written page.** Grep for the path before adding a link; an
    unreachable page and a dead link look identical on GitHub until someone clicks it.
+2. **No `README.md` means no rendered landing page at the repo root.** Intentional — the entry point is
+   the Pages site (`demos/index.html`). Do not re-add a README to "fix" the bare file listing: two
+   maintenance docs drift apart, which is why there is only one.
 2. **A demo page that only works through a dev server is broken.** Verify with `file://` as well as
    over HTTP, since GitHub Pages serves files without any of the dev-server plumbing.
 3. **`.DS_Store` is gitignored**; if one shows up in `git status`, it was tracked before the ignore
    rule and needs `git rm --cached`.
 4. **A very long heredoc in one shell call risks a malformed tool-call payload**, and the write is
    then lost outright. Write large files with `filesystem_write_file`, or split into several smaller
-   calls.
+   calls. The same applies to `filesystem_edit_file`: an oversized `edits` array gets truncated and
+   drops required fields — send several small edits calls instead.
 5. **Placeholder text outlives its author.** While this repo is a skeleton, keep the `placeholder`
    markers visible rather than replacing them with plausible-sounding prose — a reader (or a later
    agent) must be able to tell measured from invented.
