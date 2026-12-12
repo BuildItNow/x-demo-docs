@@ -31,7 +31,7 @@ reader-facing prose there, and do not fork an explanation into both.
 | `demos/index.html` | Human-facing demo index (the landing page); links each demo page |
 | `demos/<name>.html` | Standalone interactive pages; must work from `file://` **and** from GitHub Pages |
 | `demos/rehome/` | **Exception**: a built Vite bundle (React app), not a hand-written page — see §2a |
-| `demos/rehome/assets/` | The bundle's hashed JS/CSS, **plus the walkthrough videos** (`rehome-walkthrough-full.mp4`, `…-2x.mp4`) — the only files here that are authored rather than built; linked from `demos/index.html` |
+| `demos/rehome/assets/` | The bundle's hashed JS/CSS, **plus the walkthrough video** (`rehome-walkthrough-full-2x.mp4`) — the only file here that is authored rather than built; linked from `demos/index.html` |
 | `assets/<demo>/` | One directory per demo: `<NN>-<slug>.jpg` frames in call order, plus the assembled GIF |
 | `scripts/make-gif.mjs` | Composes a captioned GIF from a `steps.json`. The only script kept |
 
@@ -107,11 +107,11 @@ assets/<demo>/
 
 ### Video walkthroughs live beside their demo
 
-The Rehome walkthrough MP4s sit in `demos/rehome/assets/` — next to the demo they show, not under the
-repo-root `assets/` (which holds frames/GIFs only). They are **authored artifacts**: cut and captioned
-outside this repo (see the source project's own notes), then copied in as-is. The 2× file is produced
-from the full one with `setpts=0.5*PTS,fps=30` — regenerate it from the full cut rather than editing
-either by hand, and keep both in sync when the full version changes.
+The Rehome walkthrough MP4 sits in `demos/rehome/assets/` — next to the demo it shows, not under the
+repo-root `assets/` (which holds frames/GIFs only). It is an **authored artifact**: cut and captioned
+outside this repo (see the source project's own notes), then copied in as-is. Only the 2× cut is
+published; regenerate it from the full cut with `setpts=0.5*PTS,fps=30` rather than re-encoding an
+already-accelerated file.
 
 ### Relative paths depend on document depth
 

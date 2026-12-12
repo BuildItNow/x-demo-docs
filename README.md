@@ -58,11 +58,10 @@ Live demos:
 A page that is not linked from the index or this README stays unreachable — GitHub Pages only serves
 what it can find, so link every new page.
 
-Walkthrough video (recorded from the live demo; captions burned in):
+Walkthrough video (recorded from the live demo; 2× cut, captions burned in):
 
-- [Rehome walkthrough — buyer & seller, one honest price](demos/rehome/assets/rehome-walkthrough-full.mp4)
-  — 3:31, MP4. A [2× cut](demos/rehome/assets/rehome-walkthrough-full-2x.mp4) (1:46) is included for a
-  quick pass.
+- [Rehome walkthrough — buyer & seller, one honest price](demos/rehome/assets/rehome-walkthrough-full-2x.mp4)
+  — 1:46, MP4.
 
 ## License
 
