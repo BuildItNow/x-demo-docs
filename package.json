@@ -1,0 +1,27 @@
+{
+  "name": "@x-demos/github-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo capture scripts and documentation for x-demos. Contains no implementation source.",
+  "keywords": [
+    "documentation",
+    "demo",
+    "3d",
+    "webgl"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "type": "module",
+  "author": {
+    "name": "Yang G",
+    "url": "https://github.com/BuildItNow/x-demos-docs"
+  },
+  "license": "MIT",
+  "scripts": {
+    "gif:example": "node scripts/make-gif.mjs --steps assets/<demo>/steps.json"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3"
+  }
+}

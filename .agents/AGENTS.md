@@ -1,0 +1,140 @@
+# AGENTS.md — @x-demos/github-docs
+
+This file is for **AI agents working in this repository**. It records what the repo is, its
+conventions and the pitfalls that make its output wrong.
+
+User-facing documentation lives in `README.md` and `docs/`; this file does not repeat it.
+
+> **Status: skeleton.** The directories, scripts and conventions are in place; the demo content is
+> placeholder. Do not fill a placeholder by inventing an example — run the thing first.
+
+---
+
+## 1. What this repository is
+
+A hand-written documentation site: Markdown reference pages plus standalone HTML pages, with **no
+build pipeline and no test suite**. GitHub renders the Markdown directly and serves the HTML as-is,
+so whatever is committed is what a reader sees.
+
+| Path | Nature |
+|---|---|
+| `README.md` | Landing page: hero, demo gallery, docs index, embedding contract, license |
+| `docs/<topic>/<page>.md` | Reference pages, one subject per file |
+| `demos/<name>.html` | Standalone interactive pages; must work from `file://` **and** from GitHub Pages |
+| `assets/<demo>/` | One directory per demo: `<NN>-<slug>.jpg` frames in call order, plus the assembled GIF |
+| `scripts/make-gif.mjs` | Composes a captioned GIF from a `steps.json`. The only script kept |
+
+This repository holds **no implementation source** — only documentation plus scripts that drive the
+published artifacts, so every asset can be regenerated.
+
+---
+
+## 2. Non-negotiable rules
+
+### Every claim comes from a real run
+
+Any screenshot, GIF, command output or measurement in this repo must come from an actual run of the
+tool being documented. When writing an example, use a value a tool actually returned. If a number is
+illustrative rather than measured, say so in the sentence.
+
+### Judge from tool returns, not from claims
+
+When documenting what happened, cite the return value that proves it — a summary line, a file
+listing, an error message. A sentence saying "it worked" with no quoted evidence is not acceptable
+here.
+
+### Keep one subject in one file
+
+Per-tool detail belongs to that tool's page; `README.md` keeps the overview and the links. Do not
+fork a second copy of an explanation — cross-reference instead, and refer to tools by their **full
+name**.
+
+---
+
+## 3. Asset conventions
+
+```
+assets/<demo>/
+├── <NN>-<slug>.jpg    Frames, named in call order so alphabetical == chronological
+├── steps.json         The tool behind each frame
+└── <demo>.gif         Assembled from the frames by scripts/make-gif.mjs   (acting demos only)
+```
+
+- **`steps.json` `image` fields are bare filenames**, resolved relative to the steps file itself —
+  not repo-root paths. Keep it that way so the directory stays movable.
+- Frames are written **by the tool call they show**: pass the output path in that same call, so the
+  image and the tool log cannot disagree. There is no separate screen recorder.
+- The caption strip names the **tool only**. Arguments are long and belong in prose; a solid opaque
+  bar hid the page content underneath it, which is why the strip is translucent (`BAR_HEIGHT=48`, a
+  three-stop gradient at `.15 → .45 → .72`, plus text-shadow). Verify legibility by comparing the
+  composited raw YAVG against the frame's, rather than trusting a screenshot.
+- GIF frame timing lives in `steps.json`; the sibling repos use 2.2 s per frame. Regenerate with
+  `npm run gif:example` (`--steps` is required; `--out` defaults to the steps file's directory).
+- Scratch output goes to `mkdtempSync(tmpdir())`, never into the repo.
+
+### Relative paths depend on document depth
+
+Docs live one level below the repo root, so a page in `docs/<topic>/` references `../../assets/...`,
+while the README uses `assets/...`. Check both render whenever a file moves.
+
+---
+
+## 4. Editing conventions
+
+- Markdown style follows the sibling docs sites: `---` between sections, tables over prose for
+  comparisons, fenced blocks tagged `bash` / `jsonc` / `js` / `text`.
+- Mixed CN/EN is expected: site labels stay Chinese, prose stays English. Keep em dash and `·`
+  usage consistent with neighbouring text.
+- No trailing whitespace, no stray blank line at EOF.
+- Commit message style: `# <module> - <summary>: <details>`.
+
+---
+
+## 5. Verification before committing
+
+There is **no CI and no test suite** here; local checks are the only line of defense.
+
+```bash
+# every asset path referenced from README *and* the doc pages must exist on disk
+grep -ohE 'assets/[A-Za-z0-9_./-]+' README.md docs/*/*.md 2>/dev/null | sort -u | while read -r f; do [ -e "$f" ] || echo "MISSING $f"; done
+
+# code fences must balance — an unbalanced fence silently swallows the rest of a section
+grep -cE '^```' README.md docs/*/*.md 2>/dev/null   # every count must be even
+
+# HTML pages must not depend on a dev server or an absolute path
+grep -n '127\.0\.0\.1\|localhost\|/Users/' demos/*.html   # must report nothing
+
+node --check scripts/make-gif.mjs
+
+git add -A && git diff --cached --check; echo "ws=$?"   # must be ws=0
+```
+
+Use plain `grep` plus `[ -e ]` for asset-path checks — a complex `sed` pipeline produces
+false-positive broken reports. If no check covers a change, **say so** rather than implying it was
+verified.
+
+---
+
+## 6. Pitfalls
+
+1. **Do not link the deleted-or-not-yet-written page.** Grep for the path before adding a link; an
+   unreachable page and a dead link look identical on GitHub until someone clicks it.
+2. **A demo page that only works through a dev server is broken.** Verify with `file://` as well as
+   over HTTP, since GitHub Pages serves files without any of the dev-server plumbing.
+3. **`.DS_Store` is gitignored**; if one shows up in `git status`, it was tracked before the ignore
+   rule and needs `git rm --cached`.
+4. **A very long heredoc in one shell call risks a malformed tool-call payload**, and the write is
+   then lost outright. Write large files with `filesystem_write_file`, or split into several smaller
+   calls.
+5. **Placeholder text outlives its author.** While this repo is a skeleton, keep the `placeholder`
+   markers visible rather than replacing them with plausible-sounding prose — a reader (or a later
+   agent) must be able to tell measured from invented.
+
+---
+
+## 7. How changes take effect
+
+This file is discovered at runtime when a directory here is touched, and cached per session. After
+editing it (or a subdirectory's `.agents/AGENTS.md`), re-discover with self-domainbox's
+`self_session_reload` — discovery dedupes by path within a session, so without a reload the new
+content is not visible.
