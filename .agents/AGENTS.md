@@ -1,4 +1,4 @@
-# AGENTS.md — @x-demos/github-docs
+# AGENTS.md — @x-demo/github-docs
 
 This file is for **AI agents working in this repository**. It records what the repo is, its
 conventions and the pitfalls that make its output wrong.
@@ -136,15 +136,15 @@ real path — filter those out rather than trusting the raw output. If no check 
 2. **No `README.md` means no rendered landing page at the repo root.** Intentional — the entry point is
    the Pages site (`demos/index.html`). Do not re-add a README to "fix" the bare file listing: two
    maintenance docs drift apart, which is why there is only one.
-2. **A demo page that only works through a dev server is broken.** Verify with `file://` as well as
+3. **A demo page that only works through a dev server is broken.** Verify with `file://` as well as
    over HTTP, since GitHub Pages serves files without any of the dev-server plumbing.
-3. **`.DS_Store` is gitignored**; if one shows up in `git status`, it was tracked before the ignore
+4. **`.DS_Store` is gitignored**; if one shows up in `git status`, it was tracked before the ignore
    rule and needs `git rm --cached`.
-4. **A very long heredoc in one shell call risks a malformed tool-call payload**, and the write is
+5. **A very long heredoc in one shell call risks a malformed tool-call payload**, and the write is
    then lost outright. Write large files with `filesystem_write_file`, or split into several smaller
    calls. The same applies to `filesystem_edit_file`: an oversized `edits` array gets truncated and
    drops required fields — send several small edits calls instead.
-5. **Placeholder text outlives its author.** While this repo is a skeleton, keep the `placeholder`
+6. **Placeholder text outlives its author.** While this repo is a skeleton, keep the `placeholder`
    markers visible rather than replacing them with plausible-sounding prose — a reader (or a later
    agent) must be able to tell measured from invented.
 

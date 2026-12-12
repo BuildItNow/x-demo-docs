@@ -1,8 +1,8 @@
 {
-  "name": "@x-demos/github-docs",
+  "name": "@x-demo/github-docs",
   "version": "0.1.0",
   "private": true,
-  "description": "Demo capture scripts and documentation for x-demos. Contains no implementation source.",
+  "description": "Demo capture scripts and documentation for x-demo. Contains no implementation source.",
   "keywords": [
     "documentation",
     "demo",
@@ -15,7 +15,7 @@
   "type": "module",
   "author": {
     "name": "Yang G",
-    "url": "https://github.com/BuildItNow/x-demos-docs"
+    "url": "https://github.com/BuildItNow/x-demo-docs"
   },
   "license": "MIT",
   "scripts": {
