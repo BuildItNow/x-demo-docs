@@ -18,21 +18,43 @@ A hand-written documentation site: Markdown reference pages plus standalone HTML
 build pipeline and no test suite**. GitHub renders the Markdown directly and serves the HTML as-is,
 so whatever is committed is what a reader sees.
 
-There is deliberately **no `README.md`**: one maintenance document (this file) rather than two that
-can drift apart. GitHub therefore shows a file listing at the repo root instead of a rendered page —
-the human-facing entry point is the Pages site, whose index is `demos/index.html`.
+There is deliberately **no second maintenance doc**: this file is the only one for agents, while
+`README.md` is the user-facing landing page (GitHub auto-builds Pages from a branch only when a root
+README exists, so it must stay). The two have different audiences — keep agent conventions here and
+reader-facing prose there, and do not fork an explanation into both.
 
 | Path | Nature |
 |---|---|
-| `.agents/AGENTS.md` | This file — the only maintenance doc |
+| `.agents/AGENTS.md` | This file — the only maintenance doc for agents |
+| `README.md` | User-facing landing page; required for GitHub Pages detection |
 | `docs/<topic>/<page>.md` | Reference pages, one subject per file |
 | `demos/index.html` | Human-facing demo index (the landing page); links each demo page |
 | `demos/<name>.html` | Standalone interactive pages; must work from `file://` **and** from GitHub Pages |
+| `demos/rehome/` | **Exception**: a built Vite bundle (React app), not a hand-written page — see §2a |
 | `assets/<demo>/` | One directory per demo: `<NN>-<slug>.jpg` frames in call order, plus the assembled GIF |
 | `scripts/make-gif.mjs` | Composes a captioned GIF from a `steps.json`. The only script kept |
 
 `docs/` and `assets/` are empty in the skeleton and hold a `.gitkeep` so the layout is visible; drop
 the `.gitkeep` once real content lands in that directory.
+
+---
+
+## 2a. The one built artifact: `demos/rehome/`
+
+Rehome is a React app living in `../x-demo/packages/apps/rehome`. It cannot be hand-written here, so
+this directory holds the output of its Vite build. Two rules follow from that, and both are load-
+bearing:
+
+- **Build with `--base=./`.** Vite's default emits absolute `/assets/…`, which resolves to the site
+  root and 404s under the Pages subpath `/x-demo-docs/demos/rehome/`. Verify after copying that
+  `index.html` references `./assets/…`.
+- **It is HTTP-only, and that is acceptable here.** `<script type="module">` is blocked by browsers on
+  the `file://` origin, so this page cannot satisfy the "works from `file://`" rule that governs the
+  hand-written pages. Do not chase a config fix — no Vite setting changes module-origin policy. GitHub
+  Pages serves it over HTTP, which is the target.
+
+Do not hand-edit anything inside `demos/rehome/assets/`: it is minified output with hashed names, so
+every change is lost on the next build. Change the source app and re-copy.
 
 This repository holds **no implementation source** — only documentation plus scripts that drive the
 published artifacts, so every asset can be regenerated.
