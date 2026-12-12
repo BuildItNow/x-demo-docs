@@ -18,6 +18,8 @@
   li{margin:0 0 14px}
   a.card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--bg);transition:border-color .15s,box-shadow .15s}
   a.card:hover{border-color:var(--accent);box-shadow:0 3px 8px rgba(31,35,40,.08)}
+  .card a{text-decoration:none;color:inherit}
+  .card a:hover{color:var(--accent)}
   .t{font-size:20px;font-weight:600;display:block;margin-bottom:6px;color:var(--fg)}
   .d{color:var(--muted);font-size:15px}
   .tags{margin-top:10px;color:var(--tag);font-size:13px}
@@ -33,26 +35,17 @@
 
   <h2>Marketplace</h2>
   <ul>
-    <li><a class="card" href="rehome/index.html">
-      <span class="t">Rehome — used items, delivered at one honest price</span>
+    <li><div class="card">
+      <a href="rehome/index.html"><span class="t">Rehome — used items, delivered at one honest price</span></a>
       <span class="d">A buyer enters their own ZIP and every card re-prices to a single delivered total (item +
         delivery). Switch the seller's rates between flat-by-size ($50 / $90 / $150) and per-mile, then watch the
         totals follow distance — a cross-country sofa quotes over $4,800. Front-end only; addresses and rates are
         mocked.</span>
       <span class="tags">React 19 · Vite 6 · Tailwind · Haversine distance · HashRouter</span>
-    </a></li>
-  </ul>
-
-  <h2>Walkthrough video</h2>
-  <ul>
-    <li><a class="card" href="rehome/assets/rehome-walkthrough-full-2x.mp4">
-      <span class="t">Rehome walkthrough — buyer &amp; seller, one honest price (1:46)</span>
-      <span class="d">Recorded from the live demo above at 2× speed: a buyer enters a ZIP and every card re-prices
-        to one delivered total; the detail page locks item + delivery into a single number; the seller lists an
-        item, picks the size tier, publishes, pauses and edits listings, answers inquiries, and changes the
-        per-mile rate — and the buyer totals update immediately. Captions throughout.</span>
-      <span class="tags">MP4 · 802×1752 · 30 fps · captions burned in · demo values only</span>
-    </a></li>
+      <video src="rehome/assets/rehome-walkthrough-full-2x.mp4" controls muted playsinline preload="metadata"
+             style="display:block;width:100%;max-width:340px;margin:18px auto 12px;border-radius:8px;background:#000"></video>
+      <span class="d">Walkthrough, 1:46 at 2× speed — buyer and seller end to end, captions burned in.</span>
+    </div></li>
   </ul>
 </main>
 </body>
